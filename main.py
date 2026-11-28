@@ -42,7 +42,7 @@ async def main():
 
         # 3. Retrieve MCP prompt
         prompt_result = await server.get_prompt(
-            "calculation_prompt"
+            "system_prompt"
         )
 
         prompt_instructions = prompt_result.messages[0].content.text

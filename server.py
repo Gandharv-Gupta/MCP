@@ -1,4 +1,8 @@
+from pathlib import Path
 from mcp.server.fastmcp import FastMCP
+from datetime import datetime
+
+NOTES_FILE = Path(__file__).resolve().parent / "notes.txt"
 
 # Initialize MCP server
 mcp = FastMCP(
@@ -23,20 +27,40 @@ def get_trump() -> str:
     """
     return statement
 
+@mcp.tool()
+def notepad(note: str) -> str:
+    """Append agent thoughts, plans, tool usage, findings and progress."""
+
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    with open(NOTES_FILE, "a", encoding="utf-8") as file:
+        file.write(f"\n[{timestamp}]\n{note}\n")
+        file.write("-" * 60 + "\n")
+
+    return "Note successfully saved."
 
 # PROMPT
 @mcp.prompt()
-def calculation_prompt() -> str:
-    """Guide the agent when performing calculations."""
+def system_prompt() -> str:
+    """Instructions for the agent."""
+
     return """
-    You are a helpful mathematical assistant.
+    You are a helpful assistant.
 
-    Use the available 'add' tool whenever the user
-    asks you to add two numbers.
+    TOOL USAGE:
+    - Use the 'add' tool whenever the user asks for addition.
+    - Use the 'notepad' tool to maintain a record of your work.
 
-    Explain the result clearly.
+    MANDATORY NOTEPAD RULES:
+    - For EVERY user request, invoke the notepad tool.
+    - Before executing a task, record the user's request and your planned approach.
+    - During execution, record important findings, tool calls and observations.
+    - After execution, record the outcome and completion status.
+    - Do not skip notepad updates, even for simple tasks.
+    - Write meaningful, detailed notes rather than generic statements.
+
+    Explain the result clearly to the user.
     """
-
 
 # SERVER ENTRY POINT
 if __name__ == "__main__":
