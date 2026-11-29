@@ -54,7 +54,34 @@ async def main():
             mcp_servers=[server],
             model="gpt-4.1-mini"
         )
+# # TO connect multiple mcp servers:
+# async with (
+#     MCPServerStreamableHttp(
+#         name="Simple MCP",
+#         params={"url": "http://localhost:8000/mcp"}
+#     ) as server1,
 
+#     MCPServerStreamableHttp(
+#         name="Weather MCP",
+#         params={"url": "http://localhost:8001/mcp"}
+#     ) as server2,
+
+#     MCPServerStreamableHttp(
+#         name="Database MCP",
+#         params={"url": "http://localhost:8002/mcp"}
+#     ) as server3
+# ):
+
+#     agent = Agent(
+#         name="MCP Agent",
+#         instructions=prompt_instructions,
+#         mcp_servers=[server1, server2, server3],
+#         model="gpt-4.1-mini"
+#     )
+
+#     result = await Runner.run(agent, user_input)
+
+#     print(result.final_output)
         print("\nAgent initialized!")
 
         # 5. Run Agent
